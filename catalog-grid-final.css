@@ -1,0 +1,180 @@
+/* TNAMECH catalog layout — loaded after all current stylesheets to avoid stale cascade overrides. */
+#shop #productGrid.product-grid {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  grid-auto-rows: 1fr !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  gap: clamp(16px, 2vw, 28px) clamp(12px, 1.55vw, 22px) !important;
+  margin-inline: 0 !important;
+}
+
+#shop #productGrid.product-grid > .product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-column: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#shop #productGrid .product-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1.04 !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+}
+
+#shop #productGrid .product-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#shop #productGrid .product-info {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: clamp(10px, 1.15vw, 17px) !important;
+}
+
+#shop #productGrid .product-name-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+
+#shop #productGrid .product-main-copy { min-width: 0 !important; }
+
+#shop #productGrid .product-name {
+  display: -webkit-box !important;
+  min-height: 2.56em !important;
+  max-height: 2.56em !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.28 !important;
+}
+
+#shop #productGrid .product-category {
+  display: -webkit-box !important;
+  min-height: 2.35em !important;
+  max-height: 2.35em !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-height: 1.35 !important;
+  margin: 6px 0 0 !important;
+}
+
+#shop #productGrid .product-price {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 1.4em !important;
+  margin-top: 5px !important;
+  padding: 0 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+
+#shop #productGrid .product-card-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: 12px !important;
+}
+
+#shop #productGrid .product-add {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  box-sizing: border-box !important;
+  padding: 9px 12px !important;
+  white-space: normal !important;
+  text-align: left !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
+
+#shop #productGrid .product-add span {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+#shop #productGrid .product-more {
+  align-self: center !important;
+  min-height: 29px !important;
+  padding: 5px 8px !important;
+  white-space: nowrap !important;
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  #shop #productGrid.product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: clamp(14px, 1.8vw, 22px) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #shop #productGrid.product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    gap: clamp(12px, 3vw, 18px) clamp(8px, 2.5vw, 14px) !important;
+  }
+  #shop #productGrid .product-image { aspect-ratio: .94 / 1 !important; }
+  #shop #productGrid .product-info { padding: 10px 9px 11px !important; }
+  #shop #productGrid .product-name { font-size: clamp(12px, 3.5vw, 15px) !important; }
+  #shop #productGrid .product-category { font-size: 8px !important; letter-spacing: .07em !important; }
+  #shop #productGrid .product-price { font-size: 10px !important; }
+  #shop #productGrid .product-card-actions { padding-top: 10px !important; gap: 3px !important; }
+  #shop #productGrid .product-add { min-height: 42px !important; padding: 9px 10px !important; font-size: 10px !important; }
+  #shop #productGrid .product-add b { flex: 0 0 20px !important; width: 20px !important; height: 20px !important; font-size: 15px !important; }
+  #shop #productGrid .product-more { min-height: 28px !important; font-size: 9px !important; }
+  #shop #productGrid .quick-view { opacity: 1 !important; transform: none !important; }
+}
+
+/* Keep the two-column layout even on narrow 320–350px phones. */
+@media (max-width: 350px) {
+  #shop #productGrid.product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 8px !important;
+  }
+  #shop #productGrid .product-image { aspect-ratio: .9 / 1 !important; }
+  #shop #productGrid .product-info { padding: 8px 7px 9px !important; }
+  #shop #productGrid .product-name { font-size: 12px !important; }
+  #shop #productGrid .product-category { font-size: 7px !important; }
+  #shop #productGrid .product-price { font-size: 9px !important; }
+  #shop #productGrid .product-add { min-height: 40px !important; padding-inline: 8px !important; font-size: 9px !important; }
+  #shop #productGrid .product-more { font-size: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #shop #productGrid .product-card,
+  #shop #productGrid .product-add,
+  #shop #productGrid .product-more span { transition: none !important; }
+}
