@@ -12,6 +12,16 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="studio.css?v=commercial-2">
   <link rel="stylesheet" href="studio-responsive-commerce.css?v=commercial-2">
+  <style>
+    /* Ensure the successful login screen is actually removed from layout.
+       studio.css sets .gate-screen { display:grid }, which can override the
+       browser's default [hidden] presentation. */
+    #gateScreen[hidden],
+    #studioApp[hidden],
+    #gateEmailField[hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 <body class="studio-body">
   <div class="studio-grain" aria-hidden="true"></div>
