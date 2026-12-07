@@ -1,6 +1,6 @@
 /* Public storefront configuration.
-   Supabase URL + publishable/anon key are designed for browser use only when
-   Row Level Security is enabled. NEVER paste a service_role / secret key here. */
+   Supabase URL + publishable key belong in the browser.
+   NEVER put a service-role / secret key here. */
 window.TNAMECH_CONFIG = {
   whatsappNumber: "",
   instagramUrl: "https://www.instagram.com/tnamech/",
@@ -9,8 +9,8 @@ window.TNAMECH_CONFIG = {
   previewMode: false,
   backend: {
     provider: "supabase",
-    url: "",             // Supabase Project URL: https://YOUR-PROJECT.supabase.co
-    publishableKey: "",  // Publishable key (or legacy anon key); safe for browser with RLS
+    url: "https://dgnwvdiyleorebwnjeqf.supabase.co",
+    publishableKey: "sb_publishable_zbnjMvy7uW7755uyXxA0bQ_ULOUDUHG",
     storageBucket: "product-media",
     orderFunction: "submit-order"
   }

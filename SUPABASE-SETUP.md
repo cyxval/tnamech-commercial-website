@@ -77,7 +77,7 @@ Edit only the `backend` object in `config.js`:
 ```js
 backend: {
   provider: "supabase",
-  url: "https://YOUR_PROJECT_REF.supabase.co",
+  url: "https://dgnwvdiyleorebwnjeqf.supabase.co",
   publishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY",
   storageBucket: "product-media",
   orderFunction: "submit-order"
