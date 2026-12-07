@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f3e9e2">
+  <title>AVERO Control Room · TNAMECH</title>
+  <link rel="icon" href="assets/tnamech-bloom.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css?v=commercial-2">
+  <link rel="stylesheet" href="studio-responsive-commerce.css?v=commercial-2">
+</head>
+<body class="studio-body">
+  <div class="studio-grain" aria-hidden="true"></div>
+  <main class="gate-screen" id="gateScreen">
+    <section class="gate-card">
+      <a class="studio-brand" href="index.html"><span class="studio-brand-mark">T<span>✿</span></span><span><b>AVERO</b><small>CONTROL ROOM · TNAMECH</small></span></a>
+      <div class="gate-rule"></div>
+      <p class="studio-eyebrow">PRIVATE WORKSPACE · TNAMECH OPERATIONS</p>
+      <h1>Welcome<br><em>back.</em></h1>
+      <p class="gate-copy">Закрытая панель управления каталогом и заявками TNAMECH.</p>
+      <form id="gateForm" class="gate-form">
+        <label id="gateEmailField" for="gateEmail" hidden>Email администратора<input id="gateEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+        <label id="gatePassLabel" for="gatePass">Код доступа</label>
+        <div class="gate-input-wrap"><input id="gatePass" type="password" autocomplete="current-password" placeholder="Введите код доступа" required><button type="button" id="togglePass" aria-label="Показать или скрыть код">◉</button></div>
+        <p class="gate-error" id="gateError" role="alert"></p>
+        <button class="studio-primary" type="submit">Открыть панель <span>↗</span></button>
+      </form>
+      <p class="gate-disclaimer" id="gateDisclaimer">Доступ активируется после подключения Supabase. Вход проверяется через Supabase Auth и роль администратора на уровне базы данных.</p>
+      <a class="back-to-site" href="index.html">← Вернуться на сайт</a>
+    </section>
+  </main>
+
+  <div class="studio-app" id="studioApp" hidden>
+    <header class="studio-topbar">
+      <a class="studio-brand compact" href="index.html"><span class="studio-brand-mark">T<span>✿</span></span><span><b>AVERO</b><small>CONTROL ROOM</small></span></a>
+      <div class="topbar-meta"><span class="preview-pill" id="backendStatus"><i></i> SUPABASE AUTH REQUIRED</span><span id="todayLabel"></span><button class="logout-button" id="refreshAdmin">Обновить ↻</button><button class="logout-button" id="logoutButton">Выйти <span>↗</span></button></div>
+    </header>
+
+    <div class="studio-layout">
+      <aside class="studio-sidebar">
+        <div class="sidebar-caption">WORKSPACE</div>
+        <nav class="studio-nav" aria-label="Панель управления">
+          <button class="studio-nav-item active" data-tab="overview"><span class="nav-glyph">◫</span> Обзор</button>
+          <button class="studio-nav-item" data-tab="products"><span class="nav-glyph">▧</span> Каталог <b id="navProductCount">0</b></button>
+          <button class="studio-nav-item" data-tab="orders"><span class="nav-glyph">▤</span> Заявки <b id="navOrderCount">0</b></button>
+          <button class="studio-nav-item" data-tab="settings"><span class="nav-glyph">⚙</span> Настройки</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-profile"><span class="profile-avatar">A</span><span><b>AVERO PROJECT</b><small>TNAMECH preview</small></span></div>
+          <a href="index.html" target="_blank" rel="noreferrer" class="site-preview-link">Открыть сайт <span>↗</span></a>
+        </div>
+      </aside>
+
+      <section class="studio-content">
+        <div class="content-head">
+          <div><p class="studio-eyebrow">TNAMECH · ADMINISTRATION</p><h1 id="pageTitle">Добро пожаловать</h1><p id="pageSubtitle">Краткая картина каталога и заявок.</p></div>
+          <div class="content-head-actions"><button class="studio-quiet" id="exportBackup">Экспорт копии ↓</button><button class="studio-quiet" id="importBackup">Восстановить копию ↑</button><button class="studio-primary small" id="quickAddProduct">+ Добавить товар</button></div>
+        </div>
+
+        <section class="panel-view active" id="panel-overview">
+          <div class="stat-grid">
+            <article class="stat-card blush"><span>ВСЕ ТОВАРЫ</span><strong id="statProducts">0</strong><small>В каталоге</small><i>▧</i></article>
+            <article class="stat-card sage"><span>ДОСТУПНЫЕ</span><strong id="statAvailable">0</strong><small>Можно запросить</small><i>✿</i></article>
+            <article class="stat-card cream"><span>ВСЕ ЗАЯВКИ</span><strong id="statOrders">0</strong><small>В общей базе</small><i>▤</i></article>
+            <article class="stat-card mauve"><span>ТРЕБУЮТ ВНИМАНИЯ</span><strong id="statPending">0</strong><small>Новые и в работе</small><i>◷</i></article>
+          </div>
+          <div class="overview-grid">
+            <article class="studio-card chart-card"><div class="card-heading"><div><span class="studio-eyebrow">ACTIVITY</span><h2>Заявки за 7 дней</h2></div><span class="chart-note">Локальная статистика</span></div><div class="mini-chart" id="ordersChart"></div><div class="chart-legend"><span><i></i> Количество заявок</span><span id="chartTotal">0 всего</span></div></article>
+            <article class="studio-card attention-card"><div class="card-heading"><div><span class="studio-eyebrow">QUICK NOTES</span><h2>Перед запуском</h2></div><span class="attention-mark">✿</span></div><ul><li><b>Проверить облачное подключение.</b><span>Убедиться, что каталог, фото и новые заявки синхронизируются.</span></li><li><b>Подтвердить цены.</b><span>Заполнить реальные цены, наличие и сроки изготовления.</span></li><li><b>Подключить контакты.</b><span>Указать подтверждённый WhatsApp и Instagram AVERO.</span></li></ul><a href="#" class="studio-inline-link" data-open-tab="settings">Открыть настройки ↗</a></article>
+          </div>
+          <article class="studio-card recent-card"><div class="card-heading"><div><span class="studio-eyebrow">LATEST ACTIVITY</span><h2>Последние заявки</h2></div><button class="studio-text-button" data-open-tab="orders">Все заявки ↗</button></div><div id="recentOrders" class="recent-list"></div></article>
+          <div class="local-warning"><span>i</span><p><b>Облачная база.</b> После подключения Supabase все посетители используют общий каталог, а заявки сохраняются централизованно.</p></div>
+        </section>
+
+        <section class="panel-view" id="panel-products">
+          <div class="toolbar-card"><div><span class="studio-eyebrow">PRODUCT MANAGEMENT</span><h2>Каталог продукции</h2><p>Добавляйте позиции, редактируйте описание, фото, цену и доступность.</p></div><div class="toolbar-card-actions"><button class="studio-quiet" id="syncSeedCatalog">Загрузить стартовый каталог в облако</button><button class="studio-primary" id="addProduct">+ Новый товар</button></div></div>
+          <div class="list-toolbar"><label class="studio-search">⌕ <input type="search" id="productAdminSearch" placeholder="Поиск по названию или категории"></label><select id="productAdminCategory"><option value="all">Все категории</option><option value="macarons">Macarons</option><option value="babka">Babka</option><option value="cookies">Cookies</option><option value="cakes">Cakes & desserts</option><option value="gifts">Gift boxes</option><option value="granola">Granola</option></select><span id="productListCount"></span></div>
+          <div class="product-admin-list" id="productAdminList"></div>
+          <div class="list-footer"><button class="studio-quiet" id="exportProducts">Экспорт каталога JSON ↓</button><label class="studio-quiet file-button">Импорт каталога ↑<input id="importProducts" type="file" accept="application/json"></label></div>
+        </section>
+
+        <section class="panel-view" id="panel-orders">
+          <div class="toolbar-card"><div><span class="studio-eyebrow">CUSTOMER REQUESTS</span><h2>Заявки</h2><p>Статусы, контактные данные и детали заказов.</p></div><button class="studio-quiet" id="exportOrders">Экспорт CSV ↓</button></div>
+          <div class="list-toolbar"><label class="studio-search">⌕ <input type="search" id="orderAdminSearch" placeholder="Имя, телефон или номер заявки"></label><select id="orderAdminStatus"><option value="all">Все статусы</option><option value="new">Новая</option><option value="in_progress">В работе</option><option value="confirmed">Подтверждена</option><option value="completed">Выполнена</option><option value="cancelled">Отменена</option></select><select id="orderAdminType"><option value="all">Все типы</option><option value="individual">Индивидуальная</option><option value="corporate">Корпоративная</option></select><span id="orderListCount"></span></div>
+          <div class="order-admin-list" id="orderAdminList"></div>
+          <div class="local-warning"><span>i</span><p>Заявки поступают в общую базу через защищённую Edge Function и доступны только авторизованному администратору.</p></div>
+        </section>
+
+        <section class="panel-view" id="panel-settings">
+          <div class="toolbar-card"><div><span class="studio-eyebrow">SITE CONFIGURATION</span><h2>Настройки сайта</h2><p>Контакты и подключение внешних каналов.</p></div><span class="preview-pill"><i></i> Браузерное сохранение</span></div>
+          <form id="settingsForm" class="settings-grid">
+            <label><span>WhatsApp — международный номер</span><input name="whatsappNumber" placeholder="374XXXXXXXX" inputmode="numeric"></label>
+            <label><span>Instagram TNAMECH</span><input name="instagramUrl" type="url" placeholder="https://www.instagram.com/tnamech/"></label>
+            <label><span>Instagram AVERO PROJECT</span><input name="averoInstagramUrl" type="url" placeholder="https://www.instagram.com/ваш-профиль/"></label>
+            <div class="settings-note"><b>Важно</b><p>Эти настройки сохраняются в текущем браузере. Публичные контакты для всех посетителей обновляются в config.js и публикуются через GitHub.</p></div>
+            <button class="studio-primary" type="submit">Сохранить настройки <span>↗</span></button>
+          </form>
+          <div class="studio-card security-card"><span class="studio-eyebrow">SECURITY & DATA</span><h2>Защита и синхронизация</h2><p>В рабочем режиме доступ защищён Supabase Auth и RLS. Каталог, заявки и изображения хранятся в общей облачной инфраструктуре, а не в браузере администратора.</p><div class="security-features"><span>Server-side login</span><span>Database</span><span>Image storage</span><span>Order API</span></div><p class="security-foot">Перед началом приёма реальных заявок настройте уведомления на рабочую почту и проверьте согласие на обработку данных.</p></div>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <div class="editor-backdrop" id="editorBackdrop">
+    <section class="product-editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="editor-head"><div><span class="studio-eyebrow">CATALOG EDITOR</span><h2 id="editorTitle">Новый товар</h2></div><button class="editor-close" id="closeEditor" aria-label="Закрыть">×</button></div>
+      <form id="productEditorForm" class="editor-form">
+        <input type="hidden" name="id">
+        <div class="editor-two"><label><span>Название (Հայերեն)</span><input name="titleHy" required></label><label><span>Название (English)</span><input name="titleEn" required></label></div>
+        <label><span>Категория</span><select name="category" required><option value="macarons">Macarons</option><option value="babka">Babka</option><option value="cookies">Cookies</option><option value="cakes">Cakes & desserts</option><option value="gifts">Gift boxes</option><option value="granola">Granola</option></select></label>
+        <div class="editor-two"><label><span>Описание (Հայերեն)</span><textarea name="descHy" rows="3"></textarea></label><label><span>Description (English)</span><textarea name="descEn" rows="3"></textarea></label></div>
+        <div class="editor-two"><label><span>Цена (֏), пусто = по запросу</span><input name="price" type="number" min="0" step="100"></label><label><span>Тег / отметка</span><input name="tag" placeholder="BESTSELLER"></label></div>
+        <label><span>Путь или URL изображения</span><input name="image" placeholder="assets/macarons.jpg"></label>
+        <label class="upload-field"><span>Или выбрать изображение (уменьшается до web-friendly размера)</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><div class="editor-image-preview" id="editorImagePreview"><img id="editorImagePreviewImage" src="assets/macarons.jpg" alt="Предпросмотр товара"><span id="editorImagePreviewLabel">Предпросмотр изображения</span></div>
+        <label class="availability-toggle"><input name="available" type="checkbox" checked><span>Товар доступен для запроса</span></label>
+        <div class="editor-actions"><button type="button" class="studio-quiet" id="cancelEditor">Отмена</button><button type="submit" class="studio-primary">Сохранить товар</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="studio-toast" id="studioToast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=commercial-2"></script>
+  <script src="catalog-data.js?v=commercial-2"></script>
+  <script src="backend.js?v=commercial-2"></script>
+  <script src="studio.js?v=commercial-2"></script>
+</body>
+</html>

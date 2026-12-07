@@ -1,0 +1,17 @@
+-- Initial TNAMECH demo catalogue. Re-run only if you intentionally want to refresh the rows.
+insert into public.products (id, category, title_hy, title_en, description_hy, description_en, image_url, image_path, price, currency, is_available, is_active, tag, sort_order)
+values
+  ('macarons-assorted', 'macarons', 'Մակարոնների հավաքածու', 'Macaron assortment', 'Գունեղ մակարոնների հավաքածու՝ նուրբ համերով։', 'A colorful assortment of macarons in delicate flavors.', 'assets/pexels-macaron-box.jpg', null, null, 'AMD', true, true, 'BESTSELLER', 0),
+  ('pistachio-macarons', 'macarons', 'Պիստակով մակարոններ', 'Pistachio macarons', 'Պիստակի նուրբ համով մակարոններ։', 'Delicate macarons with pistachio notes.', 'assets/pexels-pistachio-flower.jpg', null, null, 'AMD', true, true, 'HANDMADE', 1),
+  ('heart-macaron-cake', 'cakes', 'Տոնական դեսերտ', 'Celebration dessert', 'Տոնական սեղանի համար ստեղծված քաղցրություն։', 'A sweet centerpiece for celebrations.', 'assets/pexels-pastry-display.jpg', null, null, 'AMD', true, true, 'SPECIAL ORDER', 2),
+  ('gift-selection', 'gifts', 'Նվերների հավաքածու', 'Gift selection box', 'Գեղեցիկ փաթեթավորված քաղցր հավաքածու։', 'A beautifully presented sweet assortment.', 'assets/pexels-pink-macaron-gift.jpg', null, null, 'AMD', true, true, 'GIFT IDEA', 3),
+  ('babka-star', 'babka', 'Տոնական Babka', 'Holiday babka', 'Շերտավոր, հարուստ և գեղեցիկ ձևավորված babka։', 'A rich, beautifully layered babka for the table.', 'assets/pexels-babka-braid.jpg', null, null, 'AMD', true, true, 'BAKERY', 4),
+  ('poppy-babka', 'babka', 'Կակաչով Babka', 'Poppy seed babka', 'Դասական համադրություն՝ հարուստ միջուկով։', 'A classic combination with a generous filling.', 'assets/pexels-babka-close.jpg', null, null, 'AMD', true, true, 'BAKERY', 5),
+  ('chocolate-babka', 'babka', 'Շոկոլադե Babka', 'Chocolate babka', 'Շոկոլադային միջուկով ձեռագործ թխվածք։', 'Handmade babka with a rich chocolate filling.', 'assets/pexels-babka-braid.jpg', null, null, 'AMD', true, true, 'BAKERY', 6),
+  ('flower-cookies', 'cookies', 'Ծաղկային թխվածքաբլիթներ', 'Floral cookies', 'Նուրբ ծաղկային ձևավորմամբ թխվածքաբլիթներ։', 'Cookies finished with delicate floral icing.', 'assets/pexels-floral-cookies.jpg', null, null, 'AMD', true, true, 'HAND DECORATED', 7),
+  ('gingerbread', 'cookies', 'Տոնական թխվածքաբլիթներ', 'Festive cookies', 'Տոնական տրամադրությամբ զարդարված թխվածքաբլիթներ։', 'Decorated cookies for festive moments.', 'assets/pexels-floral-macarons.jpg', null, null, 'AMD', true, true, 'SEASONAL', 8),
+  ('pecan-tart', 'cakes', 'Սեզոնային տարտ', 'Seasonal tart', 'Նրբաճաշակ թխվածք՝ սեզոնային բաղադրիչներով։', 'A delicate bake with seasonal ingredients.', 'assets/pexels-pecan-pie.jpg', null, null, 'AMD', true, true, 'BAKED FRESH', 9),
+  ('brownies', 'cakes', 'Շոկոլադե Brownie', 'Chocolate brownie', 'Հարուստ շոկոլադային brownie։', 'A rich, fudgy chocolate brownie.', 'assets/pexels-brownies.jpg', null, null, 'AMD', true, true, 'CHOCOLATE', 10),
+  ('berry-dessert', 'cakes', 'Հատապտղային դեսերտ', 'Berry dessert', 'Թարմ հատապտուղներով նուրբ դեսերտ։', 'A delicate dessert with fresh berries.', 'assets/pexels-raspberry-brownie.jpg', null, null, 'AMD', true, true, 'SPECIAL ORDER', 11),
+  ('granola', 'granola', 'Տնական Granola', 'Artisan granola', 'Գրանոլա՝ վարսակով և չորացրած մրգերով։', 'Granola with oats and dried fruit.', 'assets/pexels-granola.jpg', null, null, 'AMD', true, true, 'SMALL BATCH', 12)
+on conflict (id) do nothing;

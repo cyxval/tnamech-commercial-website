@@ -1,0 +1,60 @@
+/* Mobile refinements for AVERO Control Room. */
+.toolbar-card-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.toolbar-card-actions .studio-primary, .toolbar-card-actions .studio-quiet { min-height:42px; }
+#refreshAdmin { border:1px solid #e3d4ca; background:#f8f0e9; border-radius:30px; padding:7px 12px; }
+@media (max-width:700px) {
+  .topbar-meta { margin-left:auto; }
+  #refreshAdmin { font-size:9px; padding:7px 9px; }
+  .toolbar-card-actions { width:100%; display:grid; grid-template-columns:1fr; }
+  .toolbar-card-actions > * { width:100%; }
+  .order-card-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .order-card-bottom { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .order-card-bottom select { min-width:0; width:100%; }
+  .order-card-bottom button { padding:9px; }
+  .gate-email-field, #gateEmail { width:100%; }
+  #gateEmail { min-height:44px; border:1px solid #e3d5cb; background:#fffaf5; padding:12px; color:var(--ink); }
+}
+@media (max-width:380px) {
+  .studio-brand.compact .studio-brand-mark { width:32px; height:32px; font-size:19px; }
+  .studio-brand.compact b { font-size:9px; }
+  .studio-brand.compact small { font-size:6px; }
+  #refreshAdmin { font-size:8px; }
+  .topbar-meta { gap:5px; }
+  .preview-pill { max-width:114px; overflow:hidden; text-overflow:ellipsis; }
+}
+
+/* Locked public admin route until managed authentication is configured. */
+#gateForm button[disabled], #gatePass:disabled { opacity: .45; cursor: not-allowed; }
+.gate-error:not(:empty) { padding: 10px 12px; border-radius: 12px; background: rgba(143,98,102,.09); line-height: 1.5; }
+@media (max-width: 520px) {
+  .studio-topbar { gap: 10px; padding-inline: 14px; }
+  .studio-brand.compact b { letter-spacing: .14em; }
+  .topbar-meta { flex-wrap: wrap; justify-content: flex-end; }
+  .studio-layout { display: block; }
+  .studio-sidebar { position: sticky; top: 65px; z-index: 20; width: 100%; display: block; padding: 8px 12px; }
+  .sidebar-caption, .sidebar-bottom { display: none; }
+  .studio-nav { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+  .studio-nav-item { justify-content: center; min-height: 42px; padding: 7px 4px; gap: 5px; font-size: 10px; white-space: nowrap; }
+  .studio-content { padding: 18px 13px 36px; }
+  .content-head { display: grid; gap: 14px; }
+  .content-head-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .content-head-actions > * { width: 100%; min-width: 0; }
+  .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .stat-card { min-height: 118px; padding: 14px; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .list-toolbar { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .studio-search, .list-toolbar select { width: 100%; min-width: 0; }
+  .admin-product-card { grid-template-columns: 64px minmax(0,1fr); gap: 10px; padding: 11px; }
+  .admin-product-card img { width: 64px; height: 64px; }
+  .admin-product-meta { grid-column: 2; display: flex; gap: 8px; align-items: center; text-align: left; }
+  .admin-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+  .admin-actions button { flex: 1 1 110px; min-height: 42px; }
+  .order-admin-card { padding: 13px; }
+  .order-card-fields { grid-template-columns: 1fr; }
+  .order-card-bottom { grid-template-columns: 1fr; }
+  .order-card-bottom button, .order-card-bottom select { width: 100%; min-height: 42px; }
+  .editor-backdrop { padding: 10px; align-items: end; }
+  .product-editor { width: 100%; max-height: calc(100dvh - 20px); overflow: auto; border-radius: 20px 20px 12px 12px; padding: 16px; }
+  .editor-two { grid-template-columns: 1fr; }
+  .editor-actions { position: sticky; bottom: -16px; background: var(--panel, #fffaf5); padding: 12px 0 4px; }
+}

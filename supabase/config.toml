@@ -1,0 +1,4 @@
+project_id = "tnamech-project"
+
+[functions.submit-order]
+verify_jwt = false

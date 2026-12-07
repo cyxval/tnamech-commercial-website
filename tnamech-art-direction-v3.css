@@ -1,0 +1,191 @@
+
+/* TNAMECH Floral Atelier Art Direction v3 */
+:root{
+ --paper:#f4ece4;--paper2:#e9ddd6;--ink:#3f302d;--muted:#82736f;
+ --green:#78866a;--green2:#e1e5d8;--line:#ddcfc5;--white:#fff9f2;
+ --rose:#c98f98;--rose-soft:#eedbd8;--sage:#aab39b;--butter:#eee2c8;
+ --plum:#694e4d;--cocoa:#4b342e;--gold:#b9976c;--shadow:0 24px 65px rgba(74,50,44,.14)
+}
+html{scroll-behavior:smooth}
+body{background-color:#f4ece4;background-image:url('assets/tnamech-botanical-tile.svg'),linear-gradient(135deg,#f7f0e8 0%,#f1e5df 48%,#f3ecdf 100%);background-size:520px 520px,cover;background-attachment:fixed;color:var(--ink)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url('assets/paper-grain.svg');opacity:.23;mix-blend-mode:multiply}
+.announcement{background:#795c59;color:#fbf3eb;letter-spacing:.16em}
+.announcement-dot{color:#e3b8b3}
+.site-header{background:rgba(247,239,231,.88);border-bottom-color:#d8c9bf;backdrop-filter:blur(18px) saturate(1.15)}
+.brand-mark{border-color:#9d8978;color:#775a53;background:#f8f1e8}.brand-mark span{color:#c58d92}
+.brand-name small{color:#9a8178}.main-nav a{color:#695953}.main-nav a:hover,.main-nav a.is-active{color:#b2767e}.cart-count{background:#b87c82}.lang-switch{color:#715750}
+.hero{background:radial-gradient(ellipse at 84% 24%,#ead1ceaa 0,transparent 35%),radial-gradient(ellipse at 10% 85%,#dfe3d4bb 0,transparent 30%);isolation:isolate}
+.hero:before{background:#e6d3d1;opacity:.66}.hero:after{content:"✿";position:absolute;right:45%;top:7%;font-size:clamp(44px,7vw,96px);color:#c08e8c22;transform:rotate(-19deg);animation:petalDrift 14s ease-in-out infinite;pointer-events:none}
+.eyebrow,.section-kicker{color:#9d6c70}.eyebrow-line,.kicker-rule{background:#c19091}.hero h1 em,h2 em{color:#a87579}.hero-lead{color:#7e6d66}.note-star{color:#b98b7e}.btn-dark{background:#75544f;color:#fff8ef}.btn-dark:hover{background:#9b6f70}.btn-light{background:#f4e8df;color:#674b48}.text-link span:last-child,.under-link b{color:#b57d83}.text-link,.under-link{border-bottom-color:#c6aaa3}
+.hero-scene{box-shadow:0 26px 80px #5b3d3a2b;border:9px solid #f7eee6;border-radius:43% 43% 3% 3% / 22% 22% 3% 3%;background:#b99b83}.hero-scene:before{content:"";position:absolute;inset:-20px;border:1px solid #c69b9c66;border-radius:46% 46% 4% 4%;pointer-events:none;z-index:4}.hero-scene-media{overflow:hidden}.hero-scene-media img,.hero-scene-media video{filter:saturate(.91) sepia(.07)}.hero-scene-shade{background:linear-gradient(180deg,#3a292211 0%,transparent 36%,#3b282bba 100%)}.scene-live{background:#f5e8dc;color:#66504b}.scene-live i{background:#b47d7d;box-shadow:0 0 0 4px #b47d7d26}.scene-caption strong em{color:#f0c6bf}.scene-orbit{color:#e4c4b1}.scene-note{background:#f6ede2e8;color:#765954;border:1px solid #ead6c9}.scene-note-mark{background:#d8b7a9;color:#fff8f0}.hero-bottom-label{color:#967f75}.scroll-line{background:#c8a9a2}
+.marquee{background:#e6cfc9;border-color:#dbb9b3;color:#765653}.marquee i{color:#b1797a}
+.intro{background:linear-gradient(90deg,#f9f2ebeb,#f0e1dce8);position:relative;isolation:isolate}.intro:after,.experience:after,.featured:after,.shop:after,.process:after,.occasion:after,.gallery:after,.faq:after{content:"";position:absolute;right:3%;top:10%;width:170px;height:220px;background:url('assets/tnamech-botanical-tile.svg') center/cover no-repeat;opacity:.18;pointer-events:none;z-index:-1;mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.intro h2,.section-heading h2,.corporate h2,.process h2,.contact h2{color:#493732}.intro-text p,.corporate-copy>p,.contact-copy>p{color:#806f68}
+.experience{position:relative;background:#eee2dce8;isolation:isolate}.experience:after{left:0;right:auto;top:17%;transform:rotate(180deg)}.experience-tile{box-shadow:0 13px 35px #765a4a19;border:1px solid #f6ede5}.experience-tile:after{background:linear-gradient(180deg,transparent 35%,#442e2bbb)}.experience-tile span{color:#f4d9d2}
+.atelier-film{padding-top:24px;padding-bottom:100px}.atelier-film-frame{position:relative;min-height:560px;height:min(64vw,700px);overflow:hidden;border-radius:3px 3px 110px 3px;background:#8d7770;box-shadow:0 28px 85px #5d40342c;isolation:isolate}.atelier-film-poster,.atelier-film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.84) sepia(.07);animation:filmBreath 22s ease-in-out infinite alternate}.atelier-film-video{z-index:1;opacity:0;mix-blend-mode:normal}.atelier-film-wash{position:absolute;inset:0;background:linear-gradient(90deg,#342b2bcf 0%,#4432318c 42%,#45322b17 100%),linear-gradient(0deg,#39251d44,transparent 55%);z-index:0}.atelier-film-grain{position:absolute;inset:0;background:url('assets/paper-grain.svg');opacity:.17;mix-blend-mode:soft-light;pointer-events:none;z-index:1}.atelier-film-copy{position:absolute;left:8%;top:50%;transform:translateY(-50%);max-width:520px;color:#fff6ed;z-index:2}.atelier-film-kicker{font-size:9px;letter-spacing:.23em;color:#f0d0c5}.atelier-film-copy h2{font:400 clamp(43px,5.8vw,76px)/1.07 var(--serif);letter-spacing:-.04em;margin:22px 0;color:#fff5ec}.atelier-film-copy h2 em{color:#efc5bf}.atelier-film-copy p{max-width:380px;color:#f8e8dfc9;font-size:12px;line-height:2}.film-link{display:inline-flex;gap:20px;align-items:center;margin-top:22px;padding-bottom:8px;border-bottom:1px solid #e8c4b5;color:#fff4ea;font-size:9px;letter-spacing:.15em}.film-link b{color:#f0c0bb;font-size:16px}.atelier-film-side-note{position:absolute;right:30px;top:32px;writing-mode:vertical-rl;color:#fff1e4b9;font-size:8px;letter-spacing:.25em;z-index:2}.film-flower{position:absolute;z-index:2;color:#f0c3b7aa;pointer-events:none}.film-flower-one{font-size:105px;right:10%;bottom:8%;animation:slowRotate 36s linear infinite}.film-flower-two{font-size:50px;right:31%;top:13%;animation:petalDrift 9s ease-in-out infinite}
+.crafting-note{background:linear-gradient(90deg,#f6eee4e9,#e4e7d9e9);border-top:1px solid #dfd0c5;border-bottom:1px solid #dfd0c5}.crafting-image{box-shadow:0 18px 52px #634b4030;border:8px solid #faf2e8}.crafting-copy h2{color:#493732}.crafting-copy h2 em{color:#a87579}.crafting-overline{color:#a77d77}.crafting-flower{color:#c98f982f}
+.featured{background:#f8f0e8e8;position:relative;isolation:isolate}.feature-card{background:#d5bcb0;box-shadow:0 17px 44px #6e4b3d1d}.feature-card:after{background:linear-gradient(transparent 25%,#382622bb)}.feature-index{color:#fae8dd}.feature-title{color:#fff6ec}.feature-arrow{color:#ffe6dc}
+.shop{background:#e9ddd6ee;position:relative;isolation:isolate;border-top:1px solid #ddc9c2;border-bottom:1px solid #ddc9c2}.shop:after{top:4%;right:1%;opacity:.26}.shop:before{color:#d4b6b0;background:none}.shop-heading h2{color:#493833}.section-subtitle,.catalog-meta,.catalog-note{color:#897871}.search-box{border-bottom-color:#cbb6ab}.search-box input{color:#4c3a35}.sort-box,.favorites-filter{color:#775e56}.category-chip{border-color:#cdb8ae;color:#7b625a;background:#f8efe8a8}.category-chip.active,.category-chip:hover{background:#a97678;border-color:#a97678;color:#fff8f0}.product-image{background:#ead8ce;box-shadow:0 14px 35px #76584a18}.product-image img{filter:saturate(.96) contrast(1.02)}.product-tag{background:#f7eae0ed;color:#93676a}.favorite-btn{background:#f7ece4e8;color:#93676a}.favorite-btn.is-favorite{background:#a97678;color:#fff}.quick-view{background:#f8eee5;color:#785a54}.product-name{color:#533c36}.product-category{color:#a08479}.product-price{color:#a27072}.product-add{border-bottom-color:#c19d99;color:#674d47}.catalog-note span{color:#b27b81}
+.corporate{background:#63514d;background-image:linear-gradient(105deg,#5c4744ef,#73605aeb),url('assets/tnamech-botanical-tile.svg');background-size:cover,420px 420px;box-shadow:0 28px 75px #503a3524}.corporate-copy{color:#fff3e9}.corporate h2{color:#fff4e9}.corporate h2 em{color:#e8bdb6}.corporate-copy>p{color:#f3e4dccc}.section-kicker.light{color:#e8c4bd}.section-kicker.light .kicker-rule{background:#c99791}.image-tag{background:#f3e7da;color:#8d6466}.gift-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;mix-blend-mode:normal;transition:opacity .5s}.corporate-video-frame.video-ready .gift-video{opacity:0}.corporate-image img{filter:saturate(.86)}
+.process{background:#f5ece3e8;position:relative;isolation:isolate}.process:after{right:0;top:auto;bottom:8%;opacity:.22}.process-watermark{color:#e1cfc7}.process-step{border-color:#d8c4ba}.process-step>span{color:#b27d81}.process-step h3{color:#533d37}.process-step p{color:#897871}
+.occasion{background:#e8ded5e8;position:relative;isolation:isolate}.occasion:after{left:0;right:auto;top:0;opacity:.2}.occasion-visual{box-shadow:0 22px 55px #674a3c26;border:8px solid #f5ece3}.occasion-stamp{background:#f3e6d9;color:#9c6f72;border:1px solid #dfc5b7}
+.service-note{background:#f6eee6e8;border-top-color:#decec2}.service-card{background:linear-gradient(135deg,#f8efe7,#eaded6);border-color:#d9c8bd;box-shadow:0 12px 35px #7654480d}.service-card:nth-child(2){background:linear-gradient(135deg,#e8eadf,#dfe5d7)}.service-card:nth-child(3){background:linear-gradient(135deg,#efe0dc,#e9d6d4)}.service-card:hover{background:#f1e2dd;border-color:#c99ca0}.service-icon{color:#b27e82}.service-card h3{color:#5d433d}.service-card p{color:#85736b}
+.gallery{background:#eadbd7e8;position:relative;isolation:isolate}.gallery:after{right:0;top:5%;opacity:.2}.gallery-shot{box-shadow:0 14px 40px #64443b22;border:5px solid #f6eee6}.gallery-shot:after{background:linear-gradient(180deg,transparent 38%,#452f2ccc)}.gallery-shot span{color:#fff1e9}.gallery-disclaimer{color:#927b73}.faq{background:#f6eee6e8;position:relative;isolation:isolate}.faq:after{left:0;right:auto;opacity:.18}.faq-item summary{color:#624a44}.faq-item summary span{color:#b47d84}.faq-item p{color:#85736d}.faq-list{border-color:#dcc9bf}.faq-item{border-color:#dcc9bf}
+.contact{background:linear-gradient(115deg,#f3e6dfed,#e6e8dced);border-color:#d6c4b9}.contact-card{background:repeating-linear-gradient(0deg,#f3e8dc,#f3e8dc 3px,#f0e4d8 4px);border-color:#d8bfb4;box-shadow:0 25px 60px #6a4a3a22}.contact-card:before{border-color:#d8b3a6}.contact-card-mark{color:#82605a}.contact-card-mark span{color:#bd898b}.contact-card p,.contact-card-bottom{color:#8c6b66}.contact-card-line{background:#c9a09a}.contact-links a{border-color:#c9aaa0}.contact-links a:hover{color:#a97678;border-color:#a97678}.contact-links span{color:#b47b81}
+.final-cta{background:linear-gradient(110deg,#71524f,#8a6862 55%,#6e765e);color:#fff4eb}.final-cta:after{color:#f6e0d510}.final-cta-mark{color:#f1d6ce}.final-cta p{color:#fff1e9}.site-footer,.site-footer-rich{background:#e6d8d1;border-color:#d5c2b8}.footer-brand,.footer-column b,.footer-bottom>a:nth-last-child(2){color:#815e5a}.footer-main p,.footer-column a,.footer-bottom{color:#8a756d}.floating-order{background:#8a6262;border-color:#a8797a;color:#fff8ef;box-shadow:0 13px 35px #6a4a4933}.floating-order:hover{background:#a6797a}.toast{background:#6d514c}
+.cart-drawer{background:#f6eee5}.modal{background:#f8f0e8;border-color:#ddc9bd}.modal-backdrop{background:#3d2d2db0}.modal h2,.product-detail-copy h2{color:#533c36}.form-grid input,.form-grid textarea,.form-grid select{background:#fff8f1;border-color:#dbc8bd}.form-grid input:focus,.form-grid textarea:focus,.form-grid select:focus{border-color:#b77d82}.product-detail-photo img{filter:saturate(.95)}
+@keyframes petalDrift{0%,100%{transform:translate3d(0,0,0) rotate(-15deg)}50%{transform:translate3d(12px,-18px,0) rotate(9deg)}}
+@keyframes filmBreath{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.12) translateY(-1.2%)}}
+@media(max-width:760px){body{background-size:360px 360px,cover}.atelier-film{padding-top:5px;padding-bottom:75px}.atelier-film-frame{height:560px;min-height:560px;border-radius:2px 2px 64px 2px}.atelier-film-copy{left:7%;right:7%;top:auto;bottom:10%;transform:none}.atelier-film-copy h2{font-size:clamp(42px,11vw,58px)}.atelier-film-copy p{font-size:11px}.atelier-film-side-note{right:16px;top:20px;font-size:6px}.film-flower-one{font-size:73px;right:5%;bottom:4%}.film-flower-two{font-size:42px;right:18%;top:12%}.hero-scene{border-width:6px}.corporate-video-frame{overflow:hidden}}
+@media(prefers-reduced-motion:reduce){.hero:after,.film-flower,.atelier-film-poster{animation:none!important}.atelier-film-poster{transform:none!important}}
+
+/* Motion-media layers: always show a poster/GIF until a local MP4 is ready. */
+.hero-scene-media{position:absolute;inset:0;overflow:hidden}
+.hero-scene-media .scene-gif-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;display:block}
+.hero-scene-media .scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;z-index:0;filter:saturate(.9) sepia(.05)}
+.hero-scene-media .scene-gif-fallback{transition:opacity .7s ease}
+.corporate-video-frame img{position:relative;z-index:0}
+.corporate-video-frame .gift-video{z-index:1}
+.experience-tile,.feature-card,.gallery-shot,.occasion-visual{background-color:#e7d5d0}
+.experience-tile img,.feature-card img,.gallery-shot img,.occasion-visual img{transform:scale(1.001);transition:transform 1.15s cubic-bezier(.2,.7,.2,1),filter .7s}
+@media(hover:hover){.experience-tile:hover img,.feature-card:hover img,.gallery-shot:hover img,.occasion-visual:hover img{transform:scale(1.07);filter:saturate(1.08) contrast(1.02)}}
+
+/* AVERO PROJECT signature — public showcase footer */
+.avero-credit{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0 4px;border-top:1px solid #d8c8c0;color:#927b72;font-size:8px;letter-spacing:.18em}
+.avero-credit-label{font-size:7px;letter-spacing:.2em;color:#a58f86}
+.avero-credit-wordmark{font-family:var(--serif);font-size:17px;letter-spacing:.16em;color:#795653;line-height:1;transition:letter-spacing .25s,color .25s}
+.avero-credit-wordmark:hover{letter-spacing:.23em;color:#a46f70}
+.avero-credit-instagram{width:28px;height:28px;display:grid;place-items:center;border:1px solid #c9aaa0;border-radius:50%;color:#8b6262;transition:background .25s,color .25s,transform .25s}
+.avero-credit-instagram svg{width:14px;height:14px;display:block}
+.avero-credit-instagram:hover{background:#8b6262;color:#fff7ef;transform:translateY(-2px)}
+@media(max-width:760px){.avero-credit{gap:8px;padding-top:15px}.avero-credit-label{font-size:6px}.avero-credit-wordmark{font-size:16px}}
+
+/* FINAL POLISH — replace emoji asterisks with the TNAMECH botanical blossom mark. */
+.tnamech-bloom{
+  display:inline-block;
+  flex:0 0 auto;
+  width:16px;
+  height:16px;
+  background:url('assets/tnamech-bloom.svg') center/contain no-repeat;
+  font-size:0;
+  line-height:0;
+  vertical-align:middle;
+  text-shadow:none;
+}
+.announcement-dot.tnamech-bloom{width:11px;height:11px;opacity:.95}
+.note-star.tnamech-bloom{width:17px;height:17px}
+.scene-orbit-one.tnamech-bloom{width:35px;height:35px;opacity:.8;filter:drop-shadow(0 2px 5px #3c27251c)}
+.marquee .tnamech-bloom{width:12px;height:12px;margin:0 26px;vertical-align:-2px}
+.film-flower-two.tnamech-bloom{width:43px;height:43px;opacity:.8}
+.crafting-flower.tnamech-bloom{width:88px;height:88px;background-image:url('assets/tnamech-bloom.svg');opacity:.32;filter:saturate(.82)}
+.catalog-note .tnamech-bloom{width:13px;height:13px;margin-right:7px;vertical-align:-2px}
+.service-card .service-icon.tnamech-bloom{width:23px;height:23px;margin-bottom:1px;vertical-align:middle}
+.floating-order .tnamech-bloom{width:17px;height:17px;animation:none;filter:saturate(.9)}
+.final-cta:after{
+  content:"";
+  width:196px;
+  height:196px;
+  font-size:0;
+  color:transparent;
+  background:url('assets/tnamech-bloom.svg') center/contain no-repeat;
+  opacity:.14;
+  transform:rotate(-13deg);
+}
+
+/* A clean media handoff: one visible frame at a time, never a translucent poster under video. */
+.hero-scene-media{position:absolute;inset:0;isolation:isolate;background:#9d766b}
+.hero-scene-media .scene-gif-fallback{
+  z-index:0;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.hero-scene-media .scene-video{
+  z-index:1;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.hero-scene-media.video-playing .scene-gif-fallback{
+  opacity:0;
+  visibility:hidden;
+}
+.hero-scene-media.video-playing .scene-video{
+  opacity:1;
+  visibility:visible;
+}
+.hero-scene-media.video-failed .scene-video,
+.hero-scene-media.motion-disabled .scene-video{display:none!important}
+
+.atelier-film-frame{isolation:isolate;background:#8d7770}
+.atelier-film-frame .atelier-film-poster{
+  z-index:0;
+  opacity:1;
+  visibility:visible;
+  animation:filmBreath 22s ease-in-out infinite alternate;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+}
+.atelier-film-frame .atelier-film-video{
+  z-index:1;
+  opacity:0!important;
+  visibility:hidden;
+  mix-blend-mode:normal;
+  animation:none;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+}
+.atelier-film-frame.video-playing .atelier-film-poster{
+  opacity:0;
+  visibility:hidden;
+}
+.atelier-film-frame.video-playing .atelier-film-video{
+  opacity:1!important;
+  visibility:visible;
+}
+.atelier-film-frame.video-failed .atelier-film-video,
+.atelier-film-frame.motion-disabled .atelier-film-video{display:none!important}
+.atelier-film-frame .atelier-film-wash{z-index:2}
+.atelier-film-frame .atelier-film-grain{z-index:3}
+.atelier-film-frame .atelier-film-copy,
+.atelier-film-frame .atelier-film-side-note,
+.atelier-film-frame .film-flower{z-index:4}
+
+.corporate-video-frame{position:relative;isolation:isolate;background:#8c706c}
+.corporate-video-frame img{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+}
+.corporate-video-frame .gift-video{
+  z-index:1;
+  opacity:0!important;
+  visibility:hidden;
+  mix-blend-mode:normal;
+  transition:opacity .5s ease,visibility 0s linear .5s;
+}
+.corporate-video-frame.video-playing img{
+  opacity:0;
+  visibility:hidden;
+}
+.corporate-video-frame.video-playing .gift-video{
+  opacity:1!important;
+  visibility:visible;
+}
+.corporate-video-frame.video-failed .gift-video,
+.corporate-video-frame.motion-disabled .gift-video{display:none!important}
+.corporate-video-frame .image-tag{z-index:2}
+
+@media(prefers-reduced-motion:reduce){
+  .tnamech-bloom,.final-cta:after{animation:none!important}
+  .hero-scene-media .scene-video,
+  .atelier-film-frame .atelier-film-video,
+  .corporate-video-frame .gift-video{display:none!important}
+  .hero-scene-media .scene-gif-fallback,
+  .atelier-film-frame .atelier-film-poster,
+  .corporate-video-frame img{opacity:1!important;visibility:visible!important}
+}
