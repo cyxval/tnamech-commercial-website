@@ -87,3 +87,174 @@ button.is-loading::after { content: ""; width: 12px; height: 12px; border: 2px s
   .product-price { font-size: 12px; }
   .product-add { min-height: 48px; font-size: 12px; }
 }
+
+
+/* Focused catalogue layout correction — keeps the existing TNAMECH art direction. */
+#shop #productGrid.product-grid {
+  display: grid !important;
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  justify-items: stretch;
+  gap: clamp(18px, 2.2vw, 30px) clamp(12px, 1.65vw, 22px);
+  margin-inline: 0;
+}
+
+#shop #productGrid .product-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+#shop #productGrid .product-image {
+  width: 100%;
+  height: auto !important;
+  min-height: 0;
+  aspect-ratio: 1 / 1.04;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+#shop #productGrid .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#shop #productGrid .product-info {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(11px, 1.2vw, 17px);
+}
+
+#shop #productGrid .product-name-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+#shop #productGrid .product-main-copy { min-width: 0; }
+
+#shop #productGrid .product-name {
+  display: -webkit-box;
+  min-height: 2.56em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+
+#shop #productGrid .product-category {
+  display: -webkit-box;
+  min-height: 2.35em;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.35;
+  margin: 6px 0 0;
+}
+
+#shop #productGrid .product-price {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 1.4em;
+  margin-top: 5px;
+  padding: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+#shop #productGrid .product-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+#shop #productGrid .product-add {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 9px 13px;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+#shop #productGrid .product-add span { min-width: 0; overflow-wrap: anywhere; }
+#shop #productGrid .product-more {
+  align-self: flex-start;
+  min-height: 30px;
+  padding: 5px 2px;
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+  #shop #productGrid.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 760px) {
+  #shop #productGrid.product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr;
+    gap: clamp(13px, 3.2vw, 20px) clamp(9px, 2.5vw, 14px);
+  }
+  #shop #productGrid .product-image { aspect-ratio: .94 / 1; }
+  #shop #productGrid .product-info { padding: 10px 9px 11px; }
+  #shop #productGrid .product-name { font-size: clamp(12px, 3.6vw, 15px); min-height: 2.56em; }
+  #shop #productGrid .product-category { font-size: 8px; letter-spacing: .07em; }
+  #shop #productGrid .product-price { font-size: 10px; }
+  #shop #productGrid .product-card-actions { padding-top: 10px; gap: 3px; }
+  #shop #productGrid .product-add { min-height: 42px; padding: 9px 10px; font-size: 10px; }
+  #shop #productGrid .product-add b { flex: 0 0 20px; width: 20px; height: 20px; font-size: 15px; }
+  #shop #productGrid .product-more { align-self: center; min-height: 28px; font-size: 9px; }
+  #shop #productGrid .quick-view { opacity: 1; transform: none; }
+}
+
+/* Keep two cards even on narrow 320px phones; never collapse the shop into one column. */
+@media (max-width: 350px) {
+  #shop #productGrid.product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px 8px;
+  }
+  #shop #productGrid .product-image { aspect-ratio: .9 / 1; }
+  #shop #productGrid .product-info { padding: 8px 7px 9px; }
+  #shop #productGrid .product-name { font-size: 12px; }
+  #shop #productGrid .product-category { font-size: 7px; }
+  #shop #productGrid .product-price { font-size: 9px; }
+  #shop #productGrid .product-add { min-height: 40px; padding-inline: 8px; font-size: 9px; }
+  #shop #productGrid .product-more { font-size: 8px; }
+}
+
+/* Hide the floating order CTA while customers browse the catalogue, so it cannot cover a card. */
+#floatingOrder {
+  transition: opacity .28s ease, visibility .28s ease, transform .28s ease;
+}
+#floatingOrder.is-hidden-over-catalog {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate3d(0, 14px, 0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #floatingOrder { transition: none !important; }
+}
