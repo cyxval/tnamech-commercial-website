@@ -11,6 +11,15 @@
   };
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  function withTimeout(promise, milliseconds, message) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(promise),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), milliseconds);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
@@ -462,9 +471,7 @@
     if (showMessage) toast('Данные синхронизированы с общей базой.');
   }
 
-  async function openApp() {
-    $('#gateScreen').hidden = true;
-    $('#studioApp').hidden = false;
+  async function openApp(onProgress = () => {}) {
     $('#todayLabel').textContent = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long' }).format(new Date());
     if (cloudMode) {
       $('#backendStatus').innerHTML = '<i></i> CLOUD / CONNECTED';
@@ -472,20 +479,22 @@
       const orderStatNote = $('#statOrders')?.parentElement?.querySelector('small'); if (orderStatNote) orderStatNote.textContent = 'В общей базе';
       const chartNote = $('.chart-note'); if (chartNote) chartNote.textContent = 'Supabase · синхронизация';
       const securityCopy = $('.security-card > p'); if (securityCopy) securityCopy.textContent = 'Рабочая сборка использует Supabase Auth, Row Level Security, общую Postgres-базу, централизованное хранилище изображений и Edge Function для проверки и приёма заказов.';
+      onProgress('Вход подтверждён. Загружаем каталог и заявки из общей базы…');
       try {
-        await refreshCloudData();
+        await withTimeout(refreshCloudData(), 25000, 'Вход подтверждён, но база не ответила за 25 секунд. Проверьте RLS-политики таблиц products и orders.');
         if (stopAdminRealtime) stopAdminRealtime();
-        stopAdminRealtime = await BACKEND.subscribeAdmin(() => refreshCloudData().catch(error => console.error('Realtime refresh:', error)));
+        stopAdminRealtime = await withTimeout(BACKEND.subscribeAdmin(() => refreshCloudData().catch(error => console.error('Realtime refresh:', error))), 15000, 'Данные загружены, но не удалось включить обновление в реальном времени. Проверьте Realtime для products и orders.');
       } catch (error) {
-        $('#studioApp').hidden = true;
-        $('#gateScreen').hidden = false;
-        $('#gateError').textContent = error.message || 'Не удалось подключиться к общей базе.';
-        return;
+        throw new Error(`Авторизация прошла, но панель не смогла загрузить данные: ${error.message || 'неизвестная ошибка'}`);
       }
     } else {
       $('#backendStatus').innerHTML = '<i></i> DEMO / LOCAL DATA';
       renderAll();
     }
+    $('#gateError').textContent = '';
+    $('#gateScreen').hidden = true;
+    $('#studioApp').hidden = false;
+    return true;
   }
 
   async function lockApp() {
@@ -520,18 +529,31 @@
   $('#gateForm').addEventListener('submit', async event => {
     event.preventDefault();
     const submit = event.currentTarget.querySelector('button[type="submit"]');
+    const originalLabel = submit.innerHTML;
+    const showProgress = message => {
+      $('#gateError').style.color = '#8b6c68';
+      $('#gateError').textContent = message;
+    };
     submit.disabled = true;
+    submit.textContent = 'Проверяем вход…';
+    $('#gateError').textContent = '';
     try {
-      if (cloudMode) {
-        await BACKEND.signInAdmin($('#gateEmail').value.trim(), $('#gatePass').value);
-      } else {
-        throw new Error('Панель управления закрыта до подключения облачной базы. Сначала настройте Supabase по инструкции проекта.');
+      if (!cloudMode) {
+        throw new Error('Панель управления закрыта до подключения Supabase. Проверьте config.js.');
       }
-      $('#gateError').textContent = '';
-      await openApp();
+      await BACKEND.signInAdmin($('#gateEmail').value.trim(), $('#gatePass').value, showProgress);
+      await openApp(showProgress);
     } catch (error) {
+      $('#studioApp').hidden = true;
+      $('#gateScreen').hidden = false;
+      $('#gateError').style.color = '#a34e54';
       $('#gateError').textContent = error.message || 'Не удалось выполнить вход.';
-    } finally { submit.disabled = false; }
+      $('#gatePass').value = '';
+      console.error('[AVERO Control Room] Sign-in failed:', error);
+    } finally {
+      submit.disabled = false;
+      submit.innerHTML = originalLabel;
+    }
   });
   $('#togglePass').addEventListener('click', () => {
     const field = $('#gatePass');
@@ -539,7 +561,10 @@
   });
   $('#logoutButton').addEventListener('click', lockApp);
   if (cloudMode) {
-    BACKEND.currentAdmin().then(user => { if (user) openApp(); }).catch(error => console.warn('Admin session restore:', error));
+    BACKEND.currentAdmin().then(user => {
+      if (user) openApp(message => { $('#gateError').style.color = '#8b6c68'; $('#gateError').textContent = message; })
+        .catch(error => { $('#gateError').textContent = error.message || 'Не удалось восстановить вход.'; console.error('Admin session restore:', error); });
+    }).catch(error => { $('#gateError').textContent = error.message || 'Не удалось восстановить вход.'; console.error('Admin session restore:', error); });
   } else {
     // Remove any legacy preview-session marker from earlier builds.
     sessionStorage.removeItem('tnamech-studio-preview-auth');

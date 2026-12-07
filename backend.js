@@ -13,6 +13,16 @@
   let clientInstance;
   let sdkPromise;
 
+  function withTimeout(promise, milliseconds, message) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(promise),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), milliseconds);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   function loadSdk() {
     if (window.supabase?.createClient) return Promise.resolve(window.supabase);
     if (sdkPromise) return sdkPromise;
@@ -154,16 +164,35 @@
       return data;
     },
 
-    async signInAdmin(email, password) {
+    async signInAdmin(email, password, onProgress = () => {}) {
+      const cleanEmail = String(email || '').trim();
+      if (!cleanEmail || !password) throw new Error('Введите email и пароль администратора.');
+      onProgress('Подключаемся к Supabase Auth…');
       const client = await getClient();
-      const { data, error } = await client.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      try {
-        await assertAdmin(client);
-        return data.user;
-      } catch (err) {
-        throw err;
+      const { data, error } = await withTimeout(client.auth.signInWithPassword({ email: cleanEmail, password }), 20000, 'Supabase Auth не ответил за 20 секунд. Проверьте интернет и статус Supabase.');
+      if (error) {
+        const message = String(error.message || 'Не удалось выполнить вход.');
+        if (/invalid login credentials/i.test(message)) {
+          throw new Error('Неверный email или пароль. Проверьте раскладку клавиатуры и пароль пользователя Supabase Auth.');
+        }
+        if (/email not confirmed/i.test(message)) {
+          throw new Error('Email ещё не подтверждён. В Supabase → Authentication → Users подтвердите пользователя или включите Auto Confirm.');
+        }
+        throw new Error(message);
       }
+
+      onProgress('Пароль принят. Проверяем роль администратора…');
+      const { data: verified, error: verifyError } = await withTimeout(client.auth.getUser(), 15000, 'Supabase не смог проверить сессию за 15 секунд. Попробуйте обновить страницу.');
+      if (verifyError) throw new Error(`Пароль принят, но не удалось проверить сессию: ${verifyError.message}`);
+      const user = verified?.user || data?.user;
+      const role = user?.app_metadata?.role;
+      if (!user) throw new Error('Пароль принят, но Supabase не вернул данные пользователя. Попробуйте войти ещё раз.');
+      if (role !== 'admin') {
+        await client.auth.signOut();
+        throw new Error(`Пароль правильный, но для ${user.email || cleanEmail} не найдена роль admin (текущая роль: ${role || 'не назначена'}). Проверьте app_metadata в SQL Editor и войдите заново.`);
+      }
+      onProgress('Роль подтверждена. Загружаем каталог и заявки…');
+      return user;
     },
 
     async currentAdmin() {
